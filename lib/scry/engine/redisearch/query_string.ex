@@ -133,6 +133,11 @@ defmodule Scry.Engine.RediSearch.QueryString do
           query: Query.t()
         }
 
+  @doc """
+  Compiles `query` into a real RediSearch query string plus `FT.SEARCH`
+  options, all-or-nothing -- this module's own moduledoc has the
+  complete "what compiles" reasoning.
+  """
   @spec compile(Query.t()) :: {:ok, compiled()} | {:error, {:unsupported, term()}}
   def compile(%Query{} = query) do
     with :ok <- check(query.havings == [], {:construct, :having}),
