@@ -2,8 +2,8 @@ defmodule Scry.Engine.RediSearch.Conn do
   @moduledoc """
   Wraps a `redix` connection pid -- opened once via `open/1` and meant
   to be reused across many `Scry.Engine.RediSearch.execute/3` calls,
-  matching the connection/config struct every real adapter exposes
-  (impl_spec.md §2). `redix` is its own lightweight `GenServer`
+  matching the connection/config struct every real adapter exposes.
+  `redix` is its own lightweight `GenServer`
   wrapping a single reconnecting TCP socket -- `Redix.start_link/1`
   already returns a plain, directly usable `pid`, the identical shape
   `Scry.Engine.RedisTimeSeries.Conn`'s own moduledoc documents (this

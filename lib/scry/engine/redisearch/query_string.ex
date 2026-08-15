@@ -16,7 +16,7 @@ defmodule Scry.Engine.RediSearch.QueryString do
   ## What compiles
 
   Every `wheres` leaf must be `{:variant, {:search, [field], needle}}`
-  (lang_spec.md §8.5's own `<field> SEARCH <string>`, a *single*-
+  (the `<field> SEARCH <string>` form, a *single*-
   segment bare field path only -- RediSearch's default `HASH`-backed
   index schema has flat field names, no nested/dotted-path concept the
   way `scry_engine_elasticsearch`'s own JSON documents do), combined
@@ -37,7 +37,7 @@ defmodule Scry.Engine.RediSearch.QueryString do
   no-tokenization field kind, using a distinct `@field:{needle}` query
   syntax) parses that same `(...)` form as syntactically valid but
   semantically different, and simply, quietly matches nothing, not a
-  query error. `SEARCH`'s own lang_spec.md §8.5 semantics are
+  query error. `SEARCH`'s own semantics are
   full-text matching, which is what a `TEXT` field is for -- a `TAG`
   field's own exact-match filtering is arguably outside `SEARCH`'s own
   intended use anyway (closer to the ordinary `WHERE` equality this

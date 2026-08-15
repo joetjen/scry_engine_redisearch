@@ -17,9 +17,8 @@ Named for the driver, product-qualified rather than driver-qualified:
 (a different kind contract, same driver), so neither can claim the
 bare `scry_engine_redix`.
 
-Source: <https://github.com/joetjen/scry_engine_redisearch>. Specs
-live in the separate [`scry`](https://github.com/joetjen/scry)
-repository; the behaviour this implements lives in
+Source: <https://github.com/joetjen/scry_engine_redisearch>. The
+behaviour this implements lives in
 [`scry_core`](https://github.com/joetjen/scry_core).
 
 ## Usage
