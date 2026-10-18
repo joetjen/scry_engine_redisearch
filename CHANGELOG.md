@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - Initial release: `Scry.Engine.RediSearch` -- a real `Scry.Core.EngineBehaviour` implementation over RediSearch, via `redix`. Replaces `scry_search`'s own reference implementation (`Scry.Search.Executor`, a toy token-overlap relevance scorer) with genuine `SEARCH`/`relevance()` execution against a second real full-text engine, after `scry_engine_elasticsearch` -- confirming the lessons that landing found (a schemaless store has no `NOT NULL` equivalent to verify against; `ORDER BY`/`LIMIT`/`OFFSET` pushdown must be all-or-nothing, never partial, to avoid silently returning the wrong *set* of rows) genuinely generalize to a structurally different engine, not just incidental to Elasticsearch's own Query DSL. Like `scry_engine_elasticsearch` (and `scry_logic`/`Scry.Logic.Executor`, replaced by `scry_engine_episteme`), `search` has no separate engine tier in its own reference form, so this package implements `Scry.Core.EngineBehaviour` directly too, translating the query into a real RediSearch query string (`Scry.Engine.RediSearch.QueryString`) rather than calling `Scry.Search.Executor` at all.
